@@ -1,161 +1,151 @@
-/* ========== СЕЛЕКТОРЫ ЭЛЕМЕНТОВ ========== */
+/* селекторы элементов */
 
-/* НАСЛЕДОВАНИЕ: шрифт, размер и цвет текста задаём только здесь,
-   все элементы внутри body получают их сами */
+/* наследуется всем текстом страницы */
 body {
-    margin: 0;                          /* убираем стандартный отступ браузера */
-    padding: 20px;                      /* отступ страницы от краёв окна */
-    font-family: Arial, sans-serif;     /* шрифт всей страницы (наследуется) */
-    font-size: 16px;                    /* размер текста (наследуется) */
-    color: #1d2b4f;                     /* цвет текста (наследуется) */
-    background-color: #eef3fa;          /* фон страницы */
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    color: #1d2b4f;
+    background-color: #eef3fa;
 }
 
 table {
-    border-collapse: collapse;          /* рамки соседних ячеек сливаются в одну линию */
+    border-collapse: collapse;
 }
 
 td {
     padding: 8px;
-    vertical-align: top;                /* содержимое прижато к верху ячейки */
-    cursor: default;                    /* обычный курсор-стрелка над текстом */
+    vertical-align: top;
+    cursor: default;
 }
 
 canvas {
-    background-color: #ffffff;          /* белый фон холста */
-    border: 1px solid #b8c6dc;          /* серо-голубая рамка вокруг холста */
+    background-color: #ffffff;
+    border: 1px solid #b8c6dc;
 }
 
-/* КАСКАДИРОВАНИЕ: это правило проиграет правилу #header h1 ниже,
-   потому что селектор с id конкретнее, чем просто тег */
+/* перекрывается правилом #header h1 */
 h1 {
-    color: #000000;                     /* чёрный — будет перебит */
-    font-size: 20px;                    /* 20px — будет перебит */
+    color: #000000;
+    font-size: 20px;
 }
 
-
-/* ========== СЕЛЕКТОРЫ ИДЕНТИФИКАТОРОВ ========== */
+/* селекторы идентификаторов */
 
 #layout {
-    width: 100%;                        /* таблица страницы на всю ширину... */
-    max-width: 1000px;                  /* ...но не шире 1000px */
-    margin: 0 auto;                     /* сверху/снизу 0, по бокам авто = по центру */
-    background-color: #ffffff;          /* белый фон страницы-таблицы */
-    border: 2px solid #1d2b4f;          /* тёмная рамка вокруг */
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 2px solid #1d2b4f;
 }
 
-/* Шапка: шрифт fantasy, цвет и размер — требование ТЗ */
+/* шапка */
 #header {
-    font-family: fantasy;               /* шрифт по ТЗ */
-    color: #1d2b4f;                     /* цвет по ТЗ */
-    font-size: 22px;                    /* размер по ТЗ */
-    background-color: #dcebff;          /* голубой фон шапки */
-    border-bottom: 3px solid #3399ff;   /* синяя линия под шапкой */
+    font-family: fantasy;
+    color: #1d2b4f;
+    font-size: 22px;
+    background-color: #dcebff;
+    border-bottom: 3px solid #3399ff;
 }
 
-/* КАСКАДИРОВАНИЕ: побеждает правило h1 выше */
+/* перекрывает правило h1 */
 #header h1 {
-    margin: 0 0 10px 0;                 /* отступ только снизу (верх право низ лево) */
-    color: #1d6fc4;                     /* синий — победил чёрный из правила h1 */
-    font-size: 32px;                    /* 32px — победил 20px из правила h1 */
+    margin: 0 0 10px 0;
+    color: #1d6fc4;
+    font-size: 32px;
 }
 
 #error-box {
-    color: #c0262d;                     /* красный текст ошибки */
-    font-weight: bold;                  /* жирный */
+    color: #c0262d;
+    font-weight: bold;
 }
 
 #clear-btn {
-    padding: 8px 16px;                  /* внутренний отступ: 8 сверху/снизу, 16 по бокам */
-    margin: 4px 0 0 8px;                /* отступ сверху и слева от кнопки «Добавить» */
-    font-size: 15px;                    /* размер текста кнопки */
-    color: #1d2b4f;                     /* тёмный текст */
-    background-color: #ffffff;          /* белый фон */
-    border: 2px solid #1d2b4f;          /* тёмная рамка */
-    cursor: pointer;                    /* курсор-рука: кнопка кликабельна */
+    padding: 8px 16px;
+    margin: 4px 0 0 8px;
+    font-size: 15px;
+    color: #1d2b4f;
+    background-color: #ffffff;
+    border: 2px solid #1d2b4f;
+    cursor: pointer;
 }
 
 #results-cell {
-    border-top: 1px solid #b8c6dc;      /* линия над блоком результатов */
+    border-top: 1px solid #b8c6dc;
 }
 
 #results-table {
-    width: 100%;                        /* таблица результатов на всю ширину ячейки */
+    width: 100%;
 }
 
 #results-table th,
 #results-table td {
-    border: 1px solid #b8c6dc;          /* рамка у каждой ячейки */
-    text-align: center;                 /* текст по центру */
+    border: 1px solid #b8c6dc;
+    text-align: center;
 }
 
 #results-table th {
-    background-color: #1d2b4f;          /* тёмный фон заголовков */
-    color: #ffffff;                     /* белый текст заголовков */
-    padding: 8px;                       /* отступ внутри заголовков */
+    background-color: #1d2b4f;
+    color: #ffffff;
+    padding: 8px;
 }
 
-
-/* ========== СЕЛЕКТОРЫ АТРИБУТОВ ========== */
-/* Отступы элементов ввода — в пикселях (требование ТЗ) */
+/* селекторы атрибутов */
 
 input[type="text"] {
-    width: 220px;                       /* ширина поля Y */
-    padding: 6px 8px;                   /* отступ текста от рамки поля */
-    margin: 0 0 0 4px;                  /* отступ слева от подписи */
-    font-size: 15px;                    /* размер вводимого текста */
-    border: 2px solid #b8c6dc;          /* рамка поля */
+    width: 220px;
+    padding: 6px 8px;
+    margin: 0 0 0 4px;
+    font-size: 15px;
+    border: 2px solid #b8c6dc;
 }
 
 input[type="radio"] {
-    margin: 0 4px 0 10px;               /* 4px справа до цифры, 10px слева от соседа */
+    margin: 0 4px 0 10px;
 }
 
 button[type="submit"] {
-    padding: 8px 16px;                  /* внутренний отступ кнопки */
-    margin: 4px 0 0 0;                  /* отступ сверху */
-    font-size: 15px;                    /* размер текста */
-    color: #ffffff;                     /* белый текст */
-    background-color: #1d2b4f;          /* тёмный фон */
-    border: none;                       /* без рамки */
-    cursor: pointer;                    /* курсор-рука */
+    padding: 8px 16px;
+    margin: 4px 0 0 0;
+    font-size: 15px;
+    color: #ffffff;
+    background-color: #1d2b4f;
+    border: none;
+    cursor: pointer;
 }
 
-
-/* ========== КЛАССЫ ========== */
+/* классы */
 
 .x-btn {
-    min-width: 42px;                    /* все кнопки X не уже 42px — ровный ряд */
-    padding: 5px 6px;                   /* внутренний отступ */
-    margin: 2px;                        /* расстояние между кнопками */
-    background-color: #ffffff;          /* белый фон */
-    border: 2px solid #b8c6dc;          /* светлая рамка */
-    cursor: pointer;                    /* курсор-рука */
+    min-width: 42px;
+    padding: 5px 6px;
+    margin: 2px;
+    background-color: #ffffff;
+    border: 2px solid #b8c6dc;
+    cursor: pointer;
 }
 
-/* Выбранная кнопка X: класс selected добавляет JS */
+/* класс ставит JS */
 .x-btn.selected {
-    background-color: #3399ff;          /* синий фон */
-    border-color: #1d6fc4;              /* тёмно-синяя рамка */
-    color: #ffffff;                     /* белый текст */
+    background-color: #3399ff;
+    border-color: #1d6fc4;
+    color: #ffffff;
 }
 
+/* селекторы псевдоэлементов */
 
-/* ========== СЕЛЕКТОРЫ ПСЕВДОЭЛЕМЕНТОВ ========== */
-
-/* Подсказка внутри пустого поля Y */
 input[type="text"]::placeholder {
-    color: #9aa7bd;                     /* бледный цвет подсказки */
-    font-style: italic;                 /* курсив */
+    color: #9aa7bd;
+    font-style: italic;
 }
 
-/* Значок перед текстом ошибки (только когда ошибка есть) */
 #error-box:not(:empty)::before {
-    content: "⚠ ";                      /* вставляемый текст */
+    content: "⚠ ";
 }
 
-/* Выделенный мышью текст */
 ::selection {
-    background-color: #3399ff;          /* синий фон выделения */
-    color: #ffffff;                     /* белый текст выделения */
+    background-color: #3399ff;
+    color: #ffffff;
 }

@@ -1,37 +1,26 @@
 "use strict";
 
-/* =========================================================
-   ЧАСТЬ 0. НАХОДИМ ЭЛЕМЕНТЫ СТРАНИЦЫ
-   Ищем элементы один раз и сохраняем в переменные,
-   чтобы потом не искать их заново.
-   ========================================================= */
-
 const form = document.getElementById("point-form");
 const yInput = document.getElementById("y");
 const errorBox = document.getElementById("error-box");
 const resultsBody = document.getElementById("results-body");
+const clearBtn = document.getElementById("clear-btn");
 const xButtons = document.querySelectorAll(".x-btn");
 const rRadios = document.querySelectorAll('input[name="r"]');
 
 const canvas = document.getElementById("graph");
 const ctx = canvas.getContext("2d");   // «кисть», которой рисуем на холсте
 
-const STORAGE_KEY = "lab1-results";    // имя, под которым храним данные в LocalStorage
+const STORAGE_KEY = "s504447-lab1-results:" + location.pathname.replace(/index\.html$/, "");
 
-let selectedX = null;                  // выбранный X (пока ничего не выбрано)
-let results = loadResults();           // все результаты проверок
+let selectedX = null;
+let results = loadResults();
 
-
-/* =========================================================
-   ЧАСТЬ 1. КНОПКИ X
-   При клике запоминаем значение и подсвечиваем кнопку.
-   ========================================================= */
-
+// =========================================================
 xButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-        selectedX = parseFloat(button.dataset.x);   // читаем data-x и делаем числом
+        selectedX = parseFloat(button.dataset.x);
 
-        // снимаем подсветку со всех кнопок и ставим на нажатую
         xButtons.forEach(function (b) {
             b.classList.remove("selected");
         });
@@ -41,11 +30,7 @@ xButtons.forEach(function (button) {
     });
 });
 
-
-/* =========================================================
-   ЧАСТЬ 2. ПРОВЕРКА ПОПАДАНИЯ
-   ========================================================= */
-
+// Проверка попадания точки (x, y) в область с радиусом r.
 function isHit(x, y, r) {
     // II четверть: прямоугольник
     if (x <= 0 && y >= 0) {
@@ -63,12 +48,7 @@ function isHit(x, y, r) {
     return false;
 }
 
-
-/* =========================================================
-   ЧАСТЬ 3. ВАЛИДАЦИЯ
-   Каждая функция возвращает текст ошибки или null, если всё хорошо.
-   ========================================================= */
-
+// валидация полей формы: если поле заполнено неправильно, возвращаем текст ошибки, иначе null
 function validateX(x) {
     if (x === null) {
         return "Выберите значение X.";
@@ -76,6 +56,7 @@ function validateX(x) {
     return null;
 }
 
+// валидация поля Y: если поле заполнено неправильно, возвращаем текст ошибки, иначе null
 function validateY(text) {
     text = text.trim().replace(",", ".");   // убираем пробелы, запятую меняем на точку
 
@@ -84,20 +65,18 @@ function validateY(text) {
     }
 
     // Вся строка целиком должна быть числом: знак, цифры, может быть дробная часть.
-    // "1abc", "1..2", "abc", "1e2" сюда не пройдут.
     if (!/^[+-]?\d+(\.\d+)?$/.test(text)) {
         return "Y должен быть числом, например 1.5 или -2.";
     }
 
     // Проверяем диапазон по целой части строки, а не по числу:
-    // parseFloat("4.99999999999999999") даёт 5, и такое значение было бы ошибочно отклонено.
     const negative = text.startsWith("-");
     const intPart = parseInt(text.replace(/^[+-]/, "").split(".")[0], 10);
 
-    if (negative && intPart >= 3) {      // y <= -3
+    if (negative && intPart >= 3) {
         return "Y должен быть больше -3 и меньше 5.";
     }
-    if (!negative && intPart >= 5) {     // y >= 5
+    if (!negative && intPart >= 5) {
         return "Y должен быть больше -3 и меньше 5.";
     }
     return null;
@@ -118,11 +97,7 @@ function getSelectedR() {
     return parseFloat(checked.value);
 }
 
-
-/* =========================================================
-   ЧАСТЬ 4. ОТПРАВКА ФОРМЫ
-   ========================================================= */
-
+// отправка формы: проверяем поля, сохраняем результат, добавляем строку в таблицу и точку на график
 form.addEventListener("submit", function (event) {
     event.preventDefault();    // не отправлять форму и не перезагружать страницу
 
@@ -153,11 +128,7 @@ form.addEventListener("submit", function (event) {
     drawGraph();
 });
 
-
-/* =========================================================
-   ЧАСТЬ 5. ТАБЛИЦА РЕЗУЛЬТАТОВ
-   ========================================================= */
-
+// добавление строки в таблицу результатов
 function addRow(result) {
     const row = document.createElement("tr");
 
@@ -178,18 +149,26 @@ function addRow(result) {
     resultsBody.prepend(row);  // новые результаты — сверху
 }
 
+// перерисовка всей таблицы результатов
 function showAllRows() {
     resultsBody.innerHTML = "";
     results.forEach(addRow);
 }
 
 
-/* =========================================================
-   ЧАСТЬ 6. LOCALSTORAGE И ДАТА
-   ========================================================= */
-
+// сохраняем массив результатов в LocalStorage
 function saveResults() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(results));
+}
+
+function isValidResult(item) {
+    return item !== null
+        && typeof item === "object"
+        && typeof item.x === "number"
+        && typeof item.y === "string"
+        && typeof item.r === "number"
+        && typeof item.hit === "boolean"
+        && typeof item.time === "number";
 }
 
 function loadResults() {
@@ -198,31 +177,28 @@ function loadResults() {
         return [];
     }
     try {
-        return JSON.parse(saved);
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed)) {
+            return [];
+        }
+        return parsed.filter(isValidResult);
     } catch (e) {
-        return [];             // если в хранилище мусор — начинаем с пустого списка
+        return [];
     }
 }
 
-// Число миллисекунд превращаем в текст только при показе:
-// "ru-RU" — русский формат, часовой пояс браузер берёт с устройства.
 function formatDate(time) {
     return new Date(time).toLocaleString("ru-RU");
 }
 
-
-/* =========================================================
-   ЧАСТЬ 7. CANVAS
-   ========================================================= */
-
+// canvas
 const W = canvas.width;
 const H = canvas.height;
-const CX = W / 2;          // центр координат на холсте
+const CX = W / 2;
 const CY = H / 2;
-const R_PX = 150;          // сколько пикселей на рисунке занимает R
+const R_PX = 150;
 
 // Перевод математических координат в пиксели холста.
-// У canvas ось Y направлена вниз, поэтому для y стоит минус.
 function toPixelX(x, r) {
     return CX + (x / r) * R_PX;
 }
@@ -337,12 +313,7 @@ rRadios.forEach(function (radio) {
     radio.addEventListener("change", drawGraph);
 });
 
-/* =========================================================
-   КНОПКА «ОЧИСТИТЬ РЕЗУЛЬТАТЫ»
-   ========================================================= */
-
-const clearBtn = document.getElementById("clear-btn");
-
+// кнопка «Очистить»: удалить все результаты проверок
 clearBtn.addEventListener("click", function () {
     if (results.length === 0) {
         return;                // очищать нечего
@@ -355,10 +326,6 @@ clearBtn.addEventListener("click", function () {
     showAllRows();             // таблица станет пустой
     drawGraph();               // с графика пропадут точки
 });
-
-/* =========================================================
-   ЗАПУСК ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
-   ========================================================= */
 
 showAllRows();
 drawGraph();
