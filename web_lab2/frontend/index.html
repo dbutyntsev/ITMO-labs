@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Лабораторная работа №2</title>
+</head>
+<body>
+    <table id="layout">
+            <tr>
+                <td id="header" colspan="2">
+                    <h1>Лабораторная работа №2</h1>
+                    <p>Выполнил студент: <span class="info">Бутынцев Даниил Константинович</span></p>
+                    <p>Группа: <span class="info">P3213</span></p>
+                    <p>Вариант: <span class="info">4</span></p>
+                </td>
+            </tr>
+            <tr>
+                <td id="graph-cell">
+                    <canvas id="graph" width="400" height="400"></canvas>
+                </td>
+                <td id="form-cell">
+                    <form id="point-form" method="get" novalidate>
+                        <table>
+                            <tr>
+                                <td>X:</td>
+                                <td>
+                                    <button type="button" class="x-btn" data-x="-3" aria-pressed="false">-3</button>
+                                    <button type="button" class="x-btn" data-x="-2" aria-pressed="false">-2</button>
+                                    <button type="button" class="x-btn" data-x="-1" aria-pressed="false">-1</button>
+                                    <button type="button" class="x-btn" data-x="0" aria-pressed="false">0</button>
+                                    <button type="button" class="x-btn" data-x="1" aria-pressed="false">1</button>
+                                    <button type="button" class="x-btn" data-x="2" aria-pressed="false">2</button>
+                                    <button type="button" class="x-btn" data-x="3" aria-pressed="false">3</button>
+                                    <button type="button" class="x-btn" data-x="4" aria-pressed="false">4</button>
+                                    <button type="button" class="x-btn" data-x="5" aria-pressed="false">5</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td><label for="y">Y:</label></td>
+                                <td><input type="text" id="y" name="y" placeholder="Введите значение (-3...5)"></td>
+                            </tr>
+                            <tr>
+                                <td>R:</td>
+                                <td>
+                                    <label><input type="checkbox" name="r" value="1" > 1</label>
+                                    <label><input type="checkbox" name="r" value="1.5" > 1.5</label>
+                                    <label><input type="checkbox" name="r" value="2" > 2</label>
+                                    <label><input type="checkbox" name="r" value="2.5" > 2.5</label>
+                                    <label><input type="checkbox" name="r" value="3" > 3</label>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td colspan="2" id="error-box" role="status" aria-live="polite"></td>
+                            </tr>
+                            <tr>
+                                <td colspan="2">
+                                    <button type="submit" disabled>Добавить точку</button>
+                                    <button type="button" id="clear-btn" disabled>Очистить результаты</button>
+                                </td>
+                            </tr>
+                        </table>
+                    </form>
+                </td>
+            </tr>
+            <tr>
+                <td id="results-cell" colspan="2">
+                    <table id="results-table">
+                        <thead>
+                            <tr>
+                                <th>X</th>
+                                <th>Y</th>
+                                <th>R</th>
+                                <th>Попадание</th>
+                                <th>Дата и время</th>
+                                <th>Время обработки, мкс</th>
+                            </tr>
+                        </thead>
+                        <tbody id="results-body">
+                        </tbody>
+                    </table>
+                </td>
+            </tr>
+    </table>
+    <script src="js/script.js"></script>
+</body>
+</html>

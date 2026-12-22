@@ -1,0 +1,149 @@
+/* селекторы элементов */
+
+/* наследуется всем текстом страницы */
+body {
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    color: #1d2b4f;
+    background-color: #eef3fa;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+td {
+    padding: 8px;
+    vertical-align: top;
+    cursor: default;
+}
+
+canvas {
+    background-color: #ffffff;
+    border: 1px solid #b8c6dc;
+}
+
+/* перекрывается правилом #header h1 */
+h1 {
+    color: #000000;
+    font-size: 20px;
+}
+
+/* селекторы идентификаторов */
+
+#layout {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    background-color: #ffffff;
+    border: 2px solid #1d2b4f;
+}
+
+/* шапка */
+#header {
+    font-family: fantasy;
+    color: #1d2b4f;
+    font-size: 22px;
+    background-color: #dcebff;
+    border-bottom: 3px solid #3399ff;
+}
+
+/* перекрывает правило h1 */
+#header h1 {
+    margin: 0 0 10px 0;
+    color: #1d6fc4;
+    font-size: 32px;
+}
+
+#error-box {
+    color: #c0262d;
+    font-weight: bold;
+}
+
+#clear-btn {
+    padding: 8px 16px;
+    margin: 4px 0 0 8px;
+    font-size: 15px;
+    color: #1d2b4f;
+    background-color: #ffffff;
+    border: 2px solid #1d2b4f;
+    cursor: pointer;
+}
+
+#results-cell {
+    border-top: 1px solid #b8c6dc;
+}
+
+#results-table {
+    width: 100%;
+}
+
+#results-table th,
+#results-table td {
+    border: 1px solid #b8c6dc;
+    text-align: center;
+}
+
+#results-table th {
+    background-color: #1d2b4f;
+    color: #ffffff;
+    padding: 8px;
+}
+
+/* селекторы атрибутов */
+
+input[type="text"] {
+    width: 220px;
+    padding: 6px 8px;
+    margin: 0 0 0 4px;
+    font-size: 15px;
+    border: 2px solid #b8c6dc;
+}
+
+input[type="checkbox"] {
+    margin: 0 4px 0 10px;
+}
+
+button[type="submit"] {
+    padding: 8px 16px;
+    margin: 4px 0 0 0;
+    font-size: 15px;
+    color: #ffffff;
+    background-color: #1d2b4f;
+    border: none;
+    cursor: pointer;
+}
+
+/* классы */
+
+.x-btn {
+    min-width: 42px;
+    padding: 5px 6px;
+    margin: 2px;
+    background-color: #ffffff;
+    border: 2px solid #b8c6dc;
+    cursor: pointer;
+}
+
+/* класс ставит JS */
+.x-btn.selected {
+    background-color: #3399ff;
+    border-color: #1d6fc4;
+    color: #ffffff;
+}
+
+/* псевдокласс: наведение курсора на кнопку */
+button[type="submit"]:hover {
+    background-color: #3399ff;
+}
+
+/* псевдоэлемент: содержимое после текста заголовка */
+#header h1::after {
+    content: " — Проверка попадания точки";
+    font-size: 18px;
+}
+
+button:disabled { opacity: 0.55; cursor: default; }
+#results-cell { overflow-wrap: anywhere; }
